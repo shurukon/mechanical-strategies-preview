@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mechanical Strategies, LLC | Commercial &amp; Industrial HVAC Engineering</title>
+  <meta name="description" content="Commercial and industrial HVAC engineering, design, service, and preventive maintenance across Florida, Georgia, Virginia, and Tennessee." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F6F8;
+      --surface: #FFFFFF;
+      --navy: #0E1A24;
+      --navy-2: #152533;
+      --slate: #2B3B48;
+      --muted: #526270;
+      --line: rgba(14, 26, 36, 0.12);
+      --line-dark: rgba(244, 246, 248, 0.16);
+      --copper: #D96B27;
+      --copper-dark: #B8561A;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-display: 'Barlow Condensed', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius: 6px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 2px 12px rgba(14, 26, 36, 0.06);
+      --shadow-md: 0 20px 54px rgba(14, 26, 36, 0.16);
+      --scroll-p: 0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Global damped scroll hairline */
+    .progress-rail {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      z-index: 120;
+      pointer-events: none;
+    }
+    .progress-rail::after {
+      content: "";
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--copper), #F2994A);
+      transform-origin: left center;
+      transform: scaleX(var(--scroll-p));
+      will-change: transform;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: calc(14px + env(safe-area-inset-top)) 24px 14px;
+      transition: background-color 280ms ease, border-color 280ms ease, padding 280ms ease;
+      border-bottom: 1px solid transparent;
+    }
+    .site-header.scrolled {
+      background: rgba(14, 26, 36, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--line-dark);
+      padding: calc(10px + env(safe-area-inset-top)) 24px 10px;
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #FFFFFF;
+    }
+    .brand-mark {
+      width: 38px; height: 38px;
+      border: 1.5px solid var(--copper);
+      border-radius: 5px;
+      display: grid;
+      place-items: center;
+      background: rgba(14, 26, 36, 0.72);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(244, 246, 248, 0.72);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: rgba(244, 246, 248, 0.88);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .nav-links a { transition: color 200ms ease; }
+    .nav-links a:hover { color: #FFFFFF; }
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      background: var(--copper);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 44px;
+      transition: background-color 200ms ease, transform 160ms ease;
+      white-space: nowrap;
+    }
+    .header-cta:hover { background: var(--copper-dark); transform: translateY(-1px); }
+    .mobile-toggle {
+      display: none;
+      width: 44px; height: 44px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(14, 26, 36, 0.65);
+      color: #FFFFFF;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    /* ACT 1: Dimensional Multi-Plane Parallax Hero */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 108px 24px 48px;
+      background: var(--navy);
+      color: #FFFFFF;
+      overflow: hidden;
+      --sc-p: 0;
+    }
+    .hero-media {
+      position: absolute;
+      inset: -4% 0;
+      z-index: 0;
+      overflow: hidden;
+      transform: translate3d(0, calc(var(--sc-p) * 64px), 0) scale(calc(1 + var(--sc-p) * 0.08));
+      will-change: transform;
+    }
+    .hero-media picture,
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+    .hero-grid-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px);
+      background-size: 72px 72px;
+      opacity: 0.6;
+      transform: translate3d(0, calc(var(--sc-p) * -36px), 0);
+      will-change: transform;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(14, 26, 36, 0.68) 0%, rgba(14, 26, 36, 0.25) 38%, rgba(14, 26, 36, 0.88) 80%, rgba(14, 26, 36, 0.97) 100%),
+        linear-gradient(90deg, rgba(14, 26, 36, 0.84) 0%, rgba(14, 26, 36, 0.34) 58%, rgba(14, 26, 36, 0.14) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      transform: translate3d(0, calc(var(--sc-p) * -42px), 0);
+      opacity: calc(1 - var(--sc-p) * 0.65);
+      will-change: transform, opacity;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #F4C09B;
+      background: rgba(14, 26, 36, 0.72);
+      border: 1px solid rgba(217, 107, 39, 0.5);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero-kicker .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--copper);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.7rem, min(5.8vw, 8.6vh), 5.4rem);
+      line-height: 0.94;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin: 0 0 18px;
+      max-width: 920px;
+    }
+    .hero h1 span { color: #F2994A; }
+    .hero-lead {
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
+      color: rgba(244, 246, 248, 0.88);
+      max-width: 620px;
+      margin: 0 0 26px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--copper);
+      color: #FFFFFF;
+      padding: 14px 26px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 15px;
+      border: 0;
+      min-height: 48px;
+      transition: background-color 200ms ease, transform 180ms ease;
+    }
+    .btn-primary:hover { background: var(--copper-dark); transform: translateY(-2px); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.08);
+      color: #FFFFFF;
+      padding: 14px 24px;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid rgba(255,255,255,0.34);
+      backdrop-filter: blur(8px);
+      min-height: 48px;
+      transition: background-color 200ms ease;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.16); }
+
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid rgba(244, 246, 248, 0.24);
+      padding-top: 18px;
+      gap: 16px;
+    }
+    .spec-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(244, 246, 248, 0.66);
+    }
+    .spec-val {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* Section Shell */
+    section { padding: 88px 24px; }
+    .container { max-width: 1240px; margin: 0 auto; }
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--copper-dark);
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      font-weight: 800;
+      line-height: 0.98;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+      color: var(--navy);
+    }
+    .section-sub {
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0;
+    }
+
+    /* ACT 2: Calm Static Breathing + 4-State Switcher */
+    .coverage-section {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .coverage-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 44px;
+      align-items: start;
+      margin-top: 36px;
+    }
+    .state-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .state-tab {
+      text-align: left;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      transition: border-color 200ms ease, background-color 200ms ease, transform 180ms ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 104px;
+    }
+    .state-tab:hover { border-color: var(--copper); transform: translateY(-2px); }
+    .state-tab.active { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+    .state-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--copper-dark);
+    }
+    .state-tab.active .state-code { color: #F2994A; }
+    .state-name {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .state-meta { font-size: 12px; color: var(--muted); }
+    .state-tab.active .state-meta { color: rgba(244, 246, 248, 0.72); }
+
+    .state-detail {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .detail-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F2994A;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .state-detail h3 {
+      font-family: var(--font-display);
+      font-size: 34px;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+      line-height: 1;
+    }
+    .state-detail p { color: rgba(244, 246, 248, 0.84); margin: 0 0 22px; font-size: 15px; }
+    .detail-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: grid;
+      gap: 10px;
+    }
+    .detail-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: rgba(244, 246, 248, 0.92);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 8px;
+    }
+    .detail-list li::before {
+      content: "";
+      width: 6px; height: 6px;
+      background: var(--copper);
+      flex-shrink: 0;
+    }
+
+    /* ACT 3 (ENGINEERED PEAK): Optical Iris Reveal + Pinned Sticky Stage */
+    .iris-stage {
+      position: relative;
+      height: 270vh;
+      padding: 0;
+      background: var(--navy);
+      color: #FFFFFF;
+      --sc-p: 0;
+    }
+    .iris-pin {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 72px 24px 36px;
+    }
+    .iris-media-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      clip-path: inset(
+        calc(max(0, 0.28 - var(--sc-p)) * 28%)
+        calc(max(0, 0.28 - var(--sc-p)) * 20%)
+        calc(max(0, 0.28 - var(--sc-p)) * 28%)
+        calc(max(0, 0.28 - var(--sc-p)) * 20%)
+        round calc(max(0, 0.28 - var(--sc-p)) * 96px)
+      );
+      will-change: clip-path;
+    }
+    .iris-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 540ms var(--ease-out-expo), transform 700ms var(--ease-out-expo);
+    }
+    .iris-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .iris-slide picture,
+    .iris-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .iris-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(14, 26, 36, 0.90) 0%, rgba(14, 26, 36, 0.56) 52%, rgba(14, 26, 36, 0.22) 100%),
+        linear-gradient(180deg, rgba(14, 26, 36, 0.45) 0%, rgba(14, 26, 36, 0.12) 45%, rgba(14, 26, 36, 0.78) 100%);
+    }
+    .iris-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: end;
+      gap: 36px;
+    }
+    .iris-copy {
+      max-width: 560px;
+    }
+    .iris-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .iris-tab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(14, 26, 36, 0.62);
+      color: rgba(244, 246, 248, 0.8);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+    }
+    .iris-tab-btn.active {
+      background: var(--copper);
+      border-color: var(--copper);
+      color: #FFFFFF;
+    }
+    .iris-copy h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 4.8vw, 4.2rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 0.96;
+      margin: 0 0 14px;
+    }
+    .iris-copy p {
+      font-size: 1.04rem;
+      color: rgba(244, 246, 248, 0.88);
+      margin: 0 0 22px;
+    }
+    .iris-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .iris-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 4px;
+      background: rgba(14, 26, 36, 0.72);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #FFFFFF;
+    }
+    .iris-bar-wrap {
+      align-self: end;
+      justify-self: end;
+      width: 240px;
+    }
+    .iris-bar-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(244, 246, 248, 0.76);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .iris-bar {
+      height: 3px;
+      background: rgba(255,255,255,0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .iris-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: #F2994A;
+      transform-origin: left center;
+      transform: scaleX(var(--sc-p));
+    }
+
+    /* Mobile Sector Cards (shown cleanly on <=900px, zero scroll fatigue) */
+    .mobile-sectors { display: none; padding: 64px 20px; background: var(--bg); }
+    .m-sector-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .m-sector-media { aspect-ratio: 4 / 5; max-height: 380px; overflow: hidden; }
+    .m-sector-media img { width: 100%; height: 100%; object-fit: cover; }
+    .m-sector-body { padding: 22px; }
+    .m-sector-body h3 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+      line-height: 1;
+    }
+    .m-sector-body p { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+
+    /* ACT 4: Sticky-Stack Capability Cascade */
+    .stack-section {
+      background: var(--bg);
+      padding: 88px 24px 104px;
+    }
+    .stack-wrap {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 48px;
+      align-items: start;
+      margin-top: 32px;
+    }
+    .stack-sticky-intro {
+      position: sticky;
+      top: 112px;
+    }
+    .stack-cards {
+      display: grid;
+      gap: 20px;
+    }
+    .stack-card {
+      position: sticky;
+      top: calc(102px + var(--idx, 0) * 18px);
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 18px 40px rgba(14, 26, 36, 0.18);
+      transform-origin: center top;
+      transition: transform 300ms ease, border-color 220ms ease;
+    }
+    .stack-card:nth-child(2) { background: #142431; }
+    .stack-card:nth-child(3) { background: #192C3C; }
+    .stack-card:nth-child(4) { background: #1F3649; }
+    .stack-card:hover { border-color: var(--copper); }
+    .stack-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F2994A;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .stack-card h3 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+      line-height: 1;
+    }
+    .stack-card p {
+      color: rgba(244, 246, 248, 0.82);
+      font-size: 15px;
+      margin: 0;
+    }
+
+    /* ACT 5: Commitment Workbench (Scope Planner & Contact - zero scroll hijack) */
+    .planner-section { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .planner-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      margin-top: 34px;
+      align-items: start;
+    }
+    .planner-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .field-group { margin-bottom: 22px; }
+    .field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 10px;
+    }
+    .choice-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .choice-btn {
+      padding: 12px 10px;
+      min-height: 46px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+    }
+    .choice-btn.active { background: var(--navy); border-color: var(--navy); color: #FFFFFF; }
+    .range-wrap { display: flex; align-items: center; gap: 14px; }
+    input[type="range"] { flex: 1; accent-color: var(--copper); min-height: 36px; }
+    .range-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 96px;
+      text-align: right;
+    }
+    .scope-summary {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 30px;
+    }
+    .scope-summary h3 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .scope-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .scope-stat {
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: rgba(255,255,255,0.04);
+    }
+    .scope-stat span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244,246,248,0.64);
+      margin-bottom: 4px;
+    }
+    .scope-stat strong { font-family: var(--font-display); font-size: 22px; color: #F2994A; }
+    .scope-note { font-size: 13px; color: rgba(244, 246, 248, 0.78); margin: 0 0 20px; }
+
+    .contact-section { background: var(--bg); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+      margin-top: 34px;
+      align-items: start;
+    }
+    .contact-cards { display: grid; gap: 12px; }
+    .contact-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+    }
+    .contact-item span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--copper-dark);
+    }
+    .contact-item a, .contact-item strong { font-size: 17px; font-weight: 700; color: var(--navy); }
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-field label { font-size: 13px; font-weight: 600; color: var(--slate); }
+    .form-field input, .form-field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-family: inherit;
+      font-size: 15px;
+      background: var(--bg);
+      color: var(--navy);
+    }
+    .form-field input:focus, .form-field textarea:focus {
+      outline: none;
+      border-color: var(--copper);
+      background: #FFFFFF;
+    }
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      display: none;
+    }
+    .form-status.ok { display: block; background: #EAF7EE; color: #1B5E34; border: 1px solid #BCE2C8; }
+
+    footer {
+      background: var(--navy);
+      color: rgba(244, 246, 248, 0.74);
+      padding: 38px 24px calc(38px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line-dark);
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+    }
+
+    /* Sticky Mobile Action Dock */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      z-index: 110;
+      background: rgba(14, 26, 36, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 6px;
+      grid-template-columns: 1fr 1.25fr 1fr;
+      gap: 6px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.34);
+    }
+    .mobile-dock a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+    .mobile-dock a.dock-primary { background: var(--copper); }
+
+    /* Discrete reveals */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 600ms var(--ease-out-expo), transform 600ms var(--ease-out-expo);
+    }
+    .reveal.visible { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    /* Lightbox */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(10, 18, 26, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      color: var(--navy);
+      max-width: 640px;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .modal-img { width: 100%; height: 220px; object-fit: cover; }
+    .modal-body { padding: 24px; }
+    .modal-body h3 { font-family: var(--font-display); font-size: 28px; text-transform: uppercase; margin: 0 0 8px; }
+    .modal-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+    .modal-spec { background: var(--bg); border: 1px solid var(--line); padding: 10px 12px; border-radius: var(--radius); font-size: 13px; }
+    .modal-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .close-btn { padding: 10px 18px; min-height: 44px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg); font-weight: 600; }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: calc(24px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .mobile-drawer.open { display: flex; }
+    .drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line-dark);
+      padding-bottom: 16px;
+    }
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-family: var(--font-display);
+      font-size: 32px;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 1024px) {
+      .coverage-grid, .stack-wrap, .planner-grid, .contact-grid { grid-template-columns: 1fr; }
+      .stack-sticky-intro { position: static; }
+      .stack-card { position: static; }
+    }
+    @media (max-width: 900px) {
+      .nav-links, .header-cta { display: none; }
+      .mobile-toggle { display: inline-flex; }
+      .hero { padding: 92px 20px 38px; }
+      .hero-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .iris-stage { display: none; }
+      .mobile-sectors { display: block; }
+      .choice-row { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      section { padding: 60px 20px; }
+      .mobile-dock { display: grid; }
+      footer { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+    }
+    @media (max-height: 680px) {
+      .hero { padding-top: 82px; padding-bottom: 24px; }
+      .hero h1 { font-size: clamp(2.1rem, 7vh, 3.3rem); margin-bottom: 10px; }
+      .hero-lead { margin-bottom: 14px; font-size: 0.96rem; }
+      .hero-actions { margin-bottom: 16px; }
+      .hero-specs { padding-top: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .hero-media, .hero-grid-overlay, .hero-inner { transform: none; opacity: 1; }
+      .iris-stage { height: auto; }
+      .iris-pin { position: relative; height: auto; min-height: 540px; }
+      .iris-media-wrap { clip-path: none; }
+      .stack-card { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-rail" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Mechanical Strategies LLC Home">
+        <span class="brand-mark">MS</span>
+        <span class="brand-text">
+          <span class="brand-name">Mechanical Strategies</span>
+          <span class="brand-sub">Commercial HVAC &amp; Engineering</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#coverage">Footprint</a>
+        <a href="#sectors">Sectors</a>
+        <a href="#capabilities">Lifecycle</a>
+        <a href="#planner">Scope Planner</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="tel:7044306430" class="header-cta">704-430-6430</a>
+      <button class="mobile-toggle" id="menuOpen" aria-label="Open menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-top">
+      <span class="brand-name">Mechanical Strategies</span>
+      <button class="mobile-toggle" style="display:inline-flex" id="menuClose" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-links">
+      <a href="#coverage" class="drawer-link">Footprint</a>
+      <a href="#mobileSectors" class="drawer-link">Sectors</a>
+      <a href="#capabilities" class="drawer-link">Lifecycle</a>
+      <a href="#planner" class="drawer-link">Scope Planner</a>
+      <a href="#contact" class="drawer-link">Contact</a>
+    </div>
+    <a href="tel:7044306430" class="btn-primary" style="margin-top:auto">Call 704-430-6430</a>
+  </div>
+
+  <main id="top">
+    <!-- ACT 1: Multi-Plane Parallax Hero -->
+    <section class="hero" data-scroll-stage="hero" aria-label="Hero">
+      <div class="hero-media">
+        <picture>
+          <source media="(max-width: 768px)" srcset="assets/hero-m.jpg" />
+          <img src="assets/hero.jpg" alt="Commercial rooftop HVAC chiller plant at dawn" fetchpriority="high" />
+        </picture>
+      </div>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-kicker"><span class="dot"></span> FL · GA · VA · TN Commercial Mechanical</div>
+        <h1>Engineered HVAC Systems <span>Built for Uptime</span></h1>
+        <p class="hero-lead">Commercial and industrial HVAC engineering, design, service, and preventive maintenance tailored for high-demand facilities across the Southeast.</p>
+        <div class="hero-actions">
+          <a href="#planner" class="btn-primary">Plan Facility Scope</a>
+          <a href="mailto:kv@mechanicalstrategies.com" class="btn-secondary">kv@mechanicalstrategies.com</a>
+        </div>
+        <div class="hero-specs">
+          <div><span class="spec-label">Footprint</span><span class="spec-val">4 States</span></div>
+          <div><span class="spec-label">Core Focus</span><span class="spec-val">Commercial HVAC</span></div>
+          <div><span class="spec-label">Lifecycle</span><span class="spec-val">Design to PM</span></div>
+          <div><span class="spec-label">Direct Desk</span><span class="spec-val">704-430-6430</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: Calm Static Breathing + Interactive 4-State Switcher -->
+    <section class="coverage-section" id="coverage">
+      <div class="container">
+        <h2 class="section-title">Four-State Operational Footprint</h2>
+        <p class="section-sub">Select a state to inspect climate load priorities, facility types, and mechanical service support.</p>
+
+        <div class="coverage-grid reveal">
+          <div class="state-tabs" role="tablist" aria-label="Service States">
+            <button class="state-tab active" role="tab" aria-selected="true" data-state="FL">
+              <span class="state-code">FL</span>
+              <span class="state-name">Florida</span>
+              <span class="state-meta">High latent load &amp; coastal duty</span>
+            </button>
+            <button class="state-tab" role="tab" aria-selected="false" data-state="GA">
+              <span class="state-code">GA</span>
+              <span class="state-name">Georgia</span>
+              <span class="state-meta">Industrial corridors &amp; retail</span>
+            </button>
+            <button class="state-tab" role="tab" aria-selected="false" data-state="VA">
+              <span class="state-code">VA</span>
+              <span class="state-name">Virginia</span>
+              <span class="state-meta">Municipal &amp; campus systems</span>
+            </button>
+            <button class="state-tab" role="tab" aria-selected="false" data-state="TN">
+              <span class="state-code">TN</span>
+              <span class="state-name">Tennessee</span>
+              <span class="state-meta">Commercial &amp; hospitality HVAC</span>
+            </button>
+          </div>
+
+          <div class="state-detail">
+            <span class="detail-tag" id="sdTag">FL · ACTIVE ENGINEERING CORRIDOR</span>
+            <h3 id="sdTitle">Florida Commercial &amp; Coastal HVAC</h3>
+            <p id="sdDesc">Continuous dehumidification control, corrosion-conscious rooftop equipment specification, and scheduled coil and chiller maintenance for demanding summer duty cycles.</p>
+            <ul class="detail-list" id="sdList">
+              <li>Dehumidification and dedicated outdoor air (DOAS) optimization</li>
+              <li>Restaurant kitchen make-up air and dining zone balance</li>
+              <li>Multi-site preventive maintenance scheduling</li>
+            </ul>
+            <a href="#contact" class="btn-primary" id="sdCta">Request Florida Assessment</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3 (ENGINEERED PEAK): Optical Iris Reveal + Pinned Sticky Stage (Desktop) -->
+    <section class="iris-stage" id="sectors" data-scroll-stage="iris" aria-label="Core Sectors">
+      <div class="iris-pin">
+        <div class="iris-media-wrap">
+          <div class="iris-slide active" data-slide="0">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/plant-room-m.jpg" />
+              <img src="assets/plant-room.jpg" alt="Commercial and industrial mechanical plant room" />
+            </picture>
+          </div>
+          <div class="iris-slide" data-slide="1">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/campus-m.jpg" />
+              <img src="assets/campus.jpg" alt="Educational and municipal building HVAC" />
+            </picture>
+          </div>
+          <div class="iris-slide" data-slide="2">
+            <picture>
+              <source media="(max-width: 768px)" srcset="assets/retail-m.jpg" />
+              <img src="assets/retail.jpg" alt="Restaurant and retail exposed ductwork" />
+            </picture>
+          </div>
+        </div>
+        <div class="iris-scrim" aria-hidden="true"></div>
+
+        <div class="iris-content">
+          <div class="iris-copy">
+            <div class="iris-tabs" role="tablist" aria-label="Switch Sector">
+              <button type="button" class="iris-tab-btn active" data-target="0">Commercial &amp; Industrial</button>
+              <button type="button" class="iris-tab-btn" data-target="1">Educational &amp; Municipal</button>
+              <button type="button" class="iris-tab-btn" data-target="2">Restaurants &amp; Retail</button>
+            </div>
+            <h2 id="irisTitle">Commercial &amp; Industrial</h2>
+            <p id="irisDesc">Chilled-water plants, packaged rooftop units, hydronic piping, and process ventilation engineered for predictable energy performance and minimal downtime.</p>
+            <div class="iris-pills" id="irisPills">
+              <span class="iris-pill">Chiller Plants</span>
+              <span class="iris-pill">RTU Retrofits</span>
+              <span class="iris-pill">Hydronic Piping</span>
+              <span class="iris-pill">Preventive PM</span>
+            </div>
+            <button type="button" class="btn-primary spec-trigger" id="irisBriefBtn" data-modal="industrial">View Engineering Brief</button>
+          </div>
+
+          <div class="iris-bar-wrap" aria-hidden="true">
+            <div class="iris-bar-label">
+              <span>Sector Scrub</span>
+              <span id="irisStageName">Plant Room</span>
+            </div>
+            <div class="iris-bar"><div class="iris-bar-fill"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile-Native Sector Stack (<=900px) -->
+    <section class="mobile-sectors" id="mobileSectors" aria-label="Core Sectors Mobile">
+      <h2 class="section-title">Three Core Sectors</h2>
+      <p class="section-sub" style="margin-bottom:24px">Purpose-built mechanical engineering matched to how each facility operates.</p>
+
+      <article class="m-sector-card reveal">
+        <div class="m-sector-media"><img src="assets/plant-room-m.jpg" alt="Commercial and industrial mechanical plant room" loading="lazy" /></div>
+        <div class="m-sector-body">
+          <h3>Commercial &amp; Industrial</h3>
+          <p>Chilled-water plants, packaged rooftop units, hydronic piping, and process ventilation engineered for uptime.</p>
+          <button type="button" class="btn-primary spec-trigger" data-modal="industrial" style="width:100%">View Engineering Brief</button>
+        </div>
+      </article>
+      <article class="m-sector-card reveal">
+        <div class="m-sector-media"><img src="assets/campus-m.jpg" alt="Educational and municipal building" loading="lazy" /></div>
+        <div class="m-sector-body">
+          <h3>Educational &amp; Municipal</h3>
+          <p>Quiet, code-compliant ventilation and scheduled lifecycle maintenance aligned around occupancy calendars.</p>
+          <button type="button" class="btn-primary spec-trigger" data-modal="educational" style="width:100%">View Engineering Brief</button>
+        </div>
+      </article>
+      <article class="m-sector-card reveal">
+        <div class="m-sector-media"><img src="assets/retail-m.jpg" alt="Restaurant and retail exposed ductwork" loading="lazy" /></div>
+        <div class="m-sector-body">
+          <h3>Restaurants &amp; Retail</h3>
+          <p>Balanced dining comfort, make-up air coordination, and responsive multi-location service.</p>
+          <button type="button" class="btn-primary spec-trigger" data-modal="retail" style="width:100%">View Engineering Brief</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ACT 4: Sticky-Stack Capability Cascade -->
+    <section class="stack-section" id="capabilities">
+      <div class="container">
+        <div class="stack-wrap">
+          <div class="stack-sticky-intro">
+            <span class="section-eyebrow">Full Lifecycle Delivery</span>
+            <h2 class="section-title">From Blueprint to Service Log</h2>
+            <p class="section-sub">One mechanical partner across design coordination, installation support, diagnostics, and scheduled maintenance.</p>
+          </div>
+
+          <div class="stack-cards">
+            <article class="stack-card" style="--idx:0">
+              <span class="stack-tag">Engineering</span>
+              <h3>System Design</h3>
+              <p>Load calculations, equipment selection, airflow zoning, and practical mechanical layouts aligned directly to how your building runs day to day.</p>
+            </article>
+            <article class="stack-card" style="--idx:1">
+              <span class="stack-tag">Execution</span>
+              <h3>Retrofit &amp; Build</h3>
+              <p>Coordinated replacements, duct modifications, and packaged rooftop unit upgrades sequenced around occupied commercial schedules.</p>
+            </article>
+            <article class="stack-card" style="--idx:2">
+              <span class="stack-tag">Response</span>
+              <h3>Diagnostics &amp; Service</h3>
+              <p>Systematic fault isolation across controls, compressors, pumps, and air handlers to restore stable thermal conditions fast.</p>
+            </article>
+            <article class="stack-card" style="--idx:3">
+              <span class="stack-tag">Longevity</span>
+              <h3>Preventive Maintenance</h3>
+              <p>Structured seasonal inspections, filter and coil service, belt and bearing checks, and clear capital replacement planning.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 5: Commitment Workbench (Scope Planner & Contact) -->
+    <section class="planner-section" id="planner">
+      <div class="container">
+        <h2 class="section-title">Facility Scope Planner</h2>
+        <p class="section-sub">Configure your building type, engagement goal, and footprint size to pre-fill a structured project inquiry.</p>
+
+        <div class="planner-grid reveal">
+          <div class="planner-card">
+            <div class="field-group">
+              <span class="field-label">1. Facility Sector</span>
+              <div class="choice-row" id="sectorChoices">
+                <button class="choice-btn active" type="button" data-val="Commercial / Industrial">Commercial / Ind.</button>
+                <button class="choice-btn" type="button" data-val="Educational / Municipal">Edu / Municipal</button>
+                <button class="choice-btn" type="button" data-val="Restaurants / Retail">Restaurants / Retail</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">2. Primary Need</span>
+              <div class="choice-row" id="needChoices">
+                <button class="choice-btn active" type="button" data-val="Design & Engineering">Design &amp; Eng.</button>
+                <button class="choice-btn" type="button" data-val="Service & Repair">Service &amp; Repair</button>
+                <button class="choice-btn" type="button" data-val="Preventive Maintenance">PM Program</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <span class="field-label">3. Approximate Facility Size</span>
+              <div class="range-wrap">
+                <input type="range" id="sqftRange" min="5000" max="150000" step="5000" value="35000" aria-label="Facility square footage" />
+                <span class="range-val" id="sqftLabel">35,000 sq ft</span>
+              </div>
+            </div>
+            <div class="field-group" style="margin-bottom:0">
+              <span class="field-label">4. State</span>
+              <div class="choice-row" style="grid-template-columns:repeat(4, minmax(0,1fr))" id="stateChoices">
+                <button class="choice-btn active" type="button" data-val="Florida">FL</button>
+                <button class="choice-btn" type="button" data-val="Georgia">GA</button>
+                <button class="choice-btn" type="button" data-val="Virginia">VA</button>
+                <button class="choice-btn" type="button" data-val="Tennessee">TN</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="scope-summary">
+            <span class="detail-tag">Generated Scope Brief</span>
+            <h3 id="sumTitle">Commercial / Industrial</h3>
+            <p class="scope-note" id="sumCadence">Recommended cadence: engineering walkthrough followed by equipment schedule and lifecycle budget review.</p>
+            <div class="scope-meta-grid">
+              <div class="scope-stat"><span>Primary Track</span><strong id="sumNeed" style="font-size:19px">Design &amp; Engineering</strong></div>
+              <div class="scope-stat"><span>Footprint</span><strong id="sumSqft">35,000 sf</strong></div>
+              <div class="scope-stat"><span>State</span><strong id="sumState">Florida</strong></div>
+              <div class="scope-stat"><span>Suggested Visit</span><strong id="sumVisit" style="font-size:19px">On-Site Survey</strong></div>
+            </div>
+            <button type="button" class="btn-primary" style="width:100%" id="applyScopeBtn">Send Scope to Inquiry Form</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <h2 class="section-title">Start a Conversation</h2>
+        <p class="section-sub">Reach Mechanical Strategies, LLC directly for commercial HVAC design, service calls, or multi-site preventive maintenance inquiries.</p>
+
+        <div class="contact-grid reveal">
+          <div class="contact-cards">
+            <div class="contact-item"><span>Phone</span><a href="tel:7044306430">704-430-6430</a></div>
+            <div class="contact-item"><span>Email</span><a href="mailto:kv@mechanicalstrategies.com">kv@mechanicalstrategies.com</a></div>
+            <div class="contact-item"><span>Service States</span><strong>Florida, Georgia, Virginia, Tennessee</strong></div>
+            <div class="contact-item"><span>Sectors</span><strong>Commercial/Industrial, Educational/Municipal, Restaurants/Retail</strong></div>
+          </div>
+
+          <form class="contact-form" id="inquiryForm">
+            <div class="form-grid">
+              <div class="form-field"><label for="fName">Name *</label><input id="fName" name="name" type="text" required placeholder="Your full name" /></div>
+              <div class="form-field"><label for="fCompany">Company / Facility *</label><input id="fCompany" name="company" type="text" required placeholder="Organization name" /></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-field"><label for="fEmail">Work Email *</label><input id="fEmail" name="email" type="email" required placeholder="name@company.com" /></div>
+              <div class="form-field"><label for="fPhone">Phone</label><input id="fPhone" name="phone" type="tel" placeholder="(000) 000-0000" /></div>
+            </div>
+            <div class="form-field">
+              <label for="fScope">Project Scope Summary</label>
+              <textarea id="fScope" name="scope" rows="4" placeholder="Tell us about your building, state, equipment, or maintenance schedule..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%">Prepare Email Inquiry</button>
+            <div class="form-status" id="formStatus" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>&copy; 2026 Mechanical Strategies, LLC. All rights reserved.</span>
+      <span>FL · GA · VA · TN | <a href="mailto:kv@mechanicalstrategies.com">kv@mechanicalstrategies.com</a> | <a href="tel:7044306430">704-430-6430</a></span>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Action Dock -->
+  <nav class="mobile-dock" aria-label="Quick Actions">
+    <a href="tel:7044306430">Call</a>
+    <a href="#planner" class="dock-primary">Plan Scope</a>
+    <a href="mailto:kv@mechanicalstrategies.com">Email</a>
+  </nav>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="specModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <img id="modalImg" class="modal-img" src="assets/plant-room.jpg" alt="" />
+      <div class="modal-body">
+        <span class="section-eyebrow" id="modalTag">ENGINEERING BRIEF</span>
+        <h3 id="modalTitle">Sector Title</h3>
+        <p id="modalDesc" style="color:var(--muted);margin:0 0 12px;font-size:15px"></p>
+        <div class="modal-specs" id="modalSpecs"></div>
+        <div class="modal-actions">
+          <button type="button" class="close-btn" id="modalClose">Close</button>
+          <a href="#contact" class="btn-primary" id="modalCta">Request Consultation</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const header = document.getElementById('siteHeader');
+      const root = document.documentElement;
+      const stages = document.querySelectorAll('[data-scroll-stage]');
+      const irisSlides = document.querySelectorAll('.iris-slide');
+      const irisTabBtns = document.querySelectorAll('.iris-tab-btn');
+      const irisTitle = document.getElementById('irisTitle');
+      const irisDesc = document.getElementById('irisDesc');
+      const irisPills = document.getElementById('irisPills');
+      const irisBriefBtn = document.getElementById('irisBriefBtn');
+      const irisStageName = document.getElementById('irisStageName');
+
+      const sectorData = [
+        {
+          key: 'industrial',
+          stage: 'Plant Room',
+          title: 'Commercial & Industrial',
+          desc: 'Chilled-water plants, packaged rooftop units, hydronic piping, and process ventilation engineered for predictable energy performance and minimal downtime.',
+          pills: ['Chiller Plants', 'RTU Retrofits', 'Hydronic Piping', 'Preventive PM']
+        },
+        {
+          key: 'educational',
+          stage: 'Institutional',
+          title: 'Educational & Municipal',
+          desc: 'Quiet, code-compliant ventilation and scheduled lifecycle maintenance for schools, campuses, civic buildings, and public facilities with strict occupancy calendars.',
+          pills: ['IAQ & Ventilation', 'Phased Turnarounds', 'Energy Controls']
+        },
+        {
+          key: 'retail',
+          stage: 'Multi-Site',
+          title: 'Restaurants & Retail',
+          desc: 'Balanced dining comfort, make-up air coordination, clean architectural ductwork, and responsive troubleshooting across single or multi-unit portfolios.',
+          pills: ['Make-Up Air', 'Exposed Ductwork', 'Multi-Location PM']
+        }
+      ];
+
+      let activeSlide = 0;
+      function setIrisSlide(idx) {
+        if (idx === activeSlide) return;
+        activeSlide = idx;
+        irisSlides.forEach((s, i) => s.classList.toggle('active', i === idx));
+        irisTabBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+        const d = sectorData[idx];
+        irisTitle.textContent = d.title;
+        irisDesc.textContent = d.desc;
+        irisStageName.textContent = d.stage;
+        irisPills.innerHTML = d.pills.map((p) => '<span class="iris-pill">' + p + '</span>').join('');
+        irisBriefBtn.dataset.modal = d.key;
+      }
+
+      irisTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setIrisSlide(Number(btn.dataset.target)));
+      });
+
+      let ticking = false;
+      function updateScroll() {
+        const vh = window.innerHeight || 1;
+        const docH = document.documentElement.scrollHeight - vh;
+        const gp = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+        root.style.setProperty('--scroll-p', gp.toFixed(4));
+        header.classList.toggle('scrolled', window.scrollY > 40);
+
+        stages.forEach((stage) => {
+          const rect = stage.getBoundingClientRect();
+          const kind = stage.dataset.scrollStage;
+          let p = 0;
+          if (kind === 'hero') {
+            p = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height * 0.85)));
+          } else {
+            const travel = Math.max(1, rect.height - vh);
+            p = Math.max(0, Math.min(1, -rect.top / travel));
+          }
+          stage.style.setProperty('--sc-p', p.toFixed(4));
+
+          if (kind === 'iris' && window.innerWidth > 900) {
+            const idx = p < 0.42 ? 0 : (p < 0.72 ? 1 : 2);
+            setIrisSlide(idx);
+          }
+        });
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(updateScroll);
+          ticking = true;
+        }
+      }, { passive: true });
+      updateScroll();
+
+      // Discrete IntersectionObserver reveals
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.14 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      // Mobile drawer
+      const drawer = document.getElementById('mobileDrawer');
+      document.getElementById('menuOpen').addEventListener('click', () => {
+        drawer.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+      });
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+      }
+      document.getElementById('menuClose').addEventListener('click', closeDrawer);
+      document.querySelectorAll('.drawer-link').forEach((a) => a.addEventListener('click', closeDrawer));
+
+      // 4-State Coverage Switcher
+      const stateData = {
+        FL: {
+          tag: 'FL · ACTIVE ENGINEERING CORRIDOR',
+          title: 'Florida Commercial & Coastal HVAC',
+          desc: 'Continuous dehumidification control, corrosion-conscious rooftop equipment specification, and scheduled coil and chiller maintenance for demanding summer duty cycles.',
+          items: ['Dehumidification and dedicated outdoor air (DOAS) optimization', 'Restaurant kitchen make-up air and dining zone balance', 'Multi-site preventive maintenance scheduling'],
+          cta: 'Request Florida Assessment'
+        },
+        GA: {
+          tag: 'GA · ACTIVE ENGINEERING CORRIDOR',
+          title: 'Georgia Industrial & Retail Mechanical',
+          desc: 'Practical engineering design, packaged unit changeouts, and preventive service plans for distribution hubs, commercial offices, and multi-unit retail properties.',
+          items: ['Rooftop unit (RTU) sizing and phased replacement plans', 'Warehouse and industrial ventilation balancing', 'Responsive diagnostics and compressor service'],
+          cta: 'Request Georgia Assessment'
+        },
+        VA: {
+          tag: 'VA · ACTIVE ENGINEERING CORRIDOR',
+          title: 'Virginia Institutional & Municipal HVAC',
+          desc: 'Reliable heating and cooling strategies aligned with seasonal transitions, indoor air quality targets, and strict campus or public building operating calendars.',
+          items: ['Educational and municipal building ventilation reviews', 'Hydronic heating and chilled-water plant maintenance', 'Energy-conscious control sequence calibration'],
+          cta: 'Request Virginia Assessment'
+        },
+        TN: {
+          tag: 'TN · ACTIVE ENGINEERING CORRIDOR',
+          title: 'Tennessee Commercial & Hospitality HVAC',
+          desc: 'Balanced guest-facing comfort, clean mechanical design for commercial build-outs, and proactive maintenance agreements built to prevent peak-season outages.',
+          items: ['Hospitality and restaurant airflow coordination', 'Scheduled seasonal inspections and filter programs', 'Capital planning for aging mechanical assets'],
+          cta: 'Request Tennessee Assessment'
+        }
+      };
+      const stateTabs = document.querySelectorAll('.state-tab');
+      stateTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          stateTabs.forEach((t) => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          const d = stateData[tab.dataset.state];
+          document.getElementById('sdTag').textContent = d.tag;
+          document.getElementById('sdTitle').textContent = d.title;
+          document.getElementById('sdDesc').textContent = d.desc;
+          document.getElementById('sdCta').textContent = d.cta;
+          document.getElementById('sdList').innerHTML = d.items.map((i) => '<li>' + i + '</li>').join('');
+        });
+      });
+
+      // Lightbox Modal
+      const modals = {
+        industrial: {
+          tag: 'ENGINEERING BRIEF',
+          title: 'Commercial & Industrial',
+          img: 'assets/plant-room.jpg',
+          desc: 'Built for facilities where thermal stability directly protects uptime, inventory, and operating margins.',
+          specs: ['Chilled-water & condenser loops', 'High-static RTU replacements', 'Hydronic pump & valve service', 'Scheduled PM reporting']
+        },
+        educational: {
+          tag: 'ENGINEERING BRIEF',
+          title: 'Educational & Municipal',
+          img: 'assets/campus.jpg',
+          desc: 'Structured mechanical execution aligned around academic breaks, public access windows, and quiet classroom acoustics.',
+          specs: ['Outside air & IAQ balance', 'Acoustic-minded zoning', 'Phased retrofit scheduling', 'Multi-building PM logs']
+        },
+        retail: {
+          tag: 'ENGINEERING BRIEF',
+          title: 'Restaurants & Retail',
+          img: 'assets/retail.jpg',
+          desc: 'Clean visual integration with exposed architecture, balanced kitchen exhaust make-up air, and fast multi-site service.',
+          specs: ['Architectural spiral ductwork', 'Kitchen hood & MUA balance', 'Dining zone humidity control', 'Portfolio-wide service desk']
+        }
+      };
+      const modal = document.getElementById('specModal');
+      document.querySelectorAll('.spec-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const m = modals[btn.dataset.modal];
+          document.getElementById('modalTag').textContent = m.tag;
+          document.getElementById('modalTitle').textContent = m.title;
+          document.getElementById('modalDesc').textContent = m.desc;
+          document.getElementById('modalImg').src = m.img;
+          document.getElementById('modalSpecs').innerHTML = m.specs.map((s) => '<div class="modal-spec">' + s + '</div>').join('');
+          modal.classList.add('open');
+        });
+      });
+      document.getElementById('modalClose').addEventListener('click', () => modal.classList.remove('open'));
+      document.getElementById('modalCta').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+      // Scope Planner
+      const state = { sector: 'Commercial / Industrial', need: 'Design & Engineering', sqft: 35000, region: 'Florida' };
+      function bindChoiceGroup(id, key) {
+        const group = document.getElementById(id);
+        group.querySelectorAll('.choice-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            group.querySelectorAll('.choice-btn').forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+            state[key] = btn.dataset.val;
+            renderPlanner();
+          });
+        });
+      }
+      bindChoiceGroup('sectorChoices', 'sector');
+      bindChoiceGroup('needChoices', 'need');
+      bindChoiceGroup('stateChoices', 'region');
+
+      const range = document.getElementById('sqftRange');
+      range.addEventListener('input', () => { state.sqft = Number(range.value); renderPlanner(); });
+
+      function renderPlanner() {
+        const f = state.sqft.toLocaleString();
+        document.getElementById('sqftLabel').textContent = f + ' sq ft';
+        document.getElementById('sumTitle').textContent = state.sector;
+        document.getElementById('sumNeed').textContent = state.need;
+        document.getElementById('sumSqft').textContent = f + ' sf';
+        document.getElementById('sumState').textContent = state.region;
+        let visit = 'On-Site Survey';
+        let cadence = 'Recommended cadence: engineering walkthrough followed by equipment schedule and lifecycle budget review.';
+        if (state.need === 'Service & Repair') {
+          visit = 'Diagnostic Call';
+          cadence = 'Recommended cadence: fault isolation visit, operational check across connected zones, and corrective repair quote.';
+        } else if (state.need === 'Preventive Maintenance') {
+          visit = state.sqft >= 60000 ? 'Quarterly PM' : 'Seasonal PM';
+          cadence = 'Recommended cadence: asset inventory walk, seasonal coil/filter checklists, and prioritized repair log.';
+        }
+        document.getElementById('sumVisit').textContent = visit;
+        document.getElementById('sumCadence').textContent = cadence;
+      }
+      renderPlanner();
+
+      document.getElementById('applyScopeBtn').addEventListener('click', () => {
+        document.getElementById('fScope').value =
+          'Sector: ' + state.sector + '\nNeed: ' + state.need + '\nApprox. Size: ' + state.sqft.toLocaleString() + ' sq ft\nState: ' + state.region + '\nNotes: ';
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('fName').focus(), 450);
+      });
+
+      document.getElementById('inquiryForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('fName').value.trim();
+        const company = document.getElementById('fCompany').value.trim();
+        const email = document.getElementById('fEmail').value.trim();
+        const phone = document.getElementById('fPhone').value.trim();
+        const scope = document.getElementById('fScope').value.trim();
+        const subject = encodeURIComponent('HVAC Inquiry: ' + company);
+        const body = encodeURIComponent('Name: ' + name + '\nCompany: ' + company + '\nEmail: ' + email + '\nPhone: ' + phone + '\n\n' + scope);
+        const status = document.getElementById('formStatus');
+        status.className = 'form-status ok';
+        status.innerHTML = 'Inquiry ready. <a href="mailto:kv@mechanicalstrategies.com?subject=' + subject + '&body=' + body + '" style="text-decoration:underline;font-weight:700">Click here to open your email client</a> or call <strong>704-430-6430</strong>.';
+      });
+    })();
+  </script>
+</body>
+</html>
